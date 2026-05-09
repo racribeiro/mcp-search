@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${MCP_PORT:-3075}:3000"
+    environment:
+      - PORT=3000

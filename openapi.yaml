@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Search API
+  version: 0.1.0
+servers:
+  - url: http://localhost:3075
+paths:
+  /mcp:
+    get:
+      summary: MCP transport discovery
+      responses:
+        '200':
+          description: MCP capabilities and tool list
+    post:
+      summary: MCP JSON-RPC endpoint
+      responses:
+        '200':
+          description: Tool list or tool call response
+  /openapi.yaml:
+    get:
+      summary: OpenAPI YAML
+      responses:
+        '200':
+          description: OpenAPI YAML document
+  /swagger.json:
+    get:
+      summary: OpenAPI JSON
+      responses:
+        '200':
+          description: OpenAPI JSON document
+  /docs:
+    get:
+      summary: Swagger UI
+      responses:
+        '200':
+          description: Interactive API documentation
+  /api/search/google-web:
+    get:
+      summary: Google web search (placeholder)
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+      responses:
+        '501':
+          description: Not implemented
+  /api/search/google-images:
+    get:
+      summary: Google images search (placeholder)
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+      responses:
+        '501':
+          description: Not implemented
+  /api/search/wikipedia:
+    get:
+      summary: Wikipedia search
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad request
+        '500':
+          description: Scrape failed
